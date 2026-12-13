@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Company AI Hub</title><link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="hub-body">
+  <header class="hub-header"><div class="wrap hub-header-inner"><div><h1>Company AI Hub</h1><p>One shared source for company context, approved memory, tasks and agent work.</p></div><a href="/">← Back to product</a></div></header>
+  <main class="wrap hub-main">
+    <div class="hub-grid">
+      <aside>
+        <section class="hub-panel">
+          <h2>Founder connection</h2>
+          <p>Connect with your founder bearer token. The local demo tokens are documented in <span class="hub-code">README.md</span>. Production tokens must be unique and secret.</p>
+          <label class="hub-muted" for="hub-token">Bearer token</label>
+          <input id="hub-token" class="hub-field" type="password" autocomplete="off" placeholder="Paste your founder token" />
+          <button class="hub-button" id="connect-button">Connect to shared hub</button>
+          <div class="hub-status" id="connection-status">Not connected.</div>
+        </section>
+        <section class="hub-panel">
+          <h2>Shared agents</h2>
+          <p><b>Knowledge Agent</b><br />Retrieves approved context, decisions and memory with provenance.</p>
+          <p><b>Operations Agent</b><br />Summarizes standups, creates follow-up tasks, drafts weekly reports and starts customer-insight handoffs.</p>
+          <div class="hub-links"><a href="/docs" target="_blank" rel="noreferrer">API documentation ↗</a><a href="/openapi.json" target="_blank" rel="noreferrer">OpenAPI schema ↗</a></div>
+        </section>
+        <section class="hub-panel">
+          <h2>Create a task</h2>
+          <form id="task-form">
+            <input class="hub-field" id="task-title" placeholder="Task title" required />
+            <textarea class="hub-field" id="task-description" rows="3" placeholder="What needs to happen?"></textarea>
+            <select class="hub-field" id="task-area"><option value="product">Product & engineering</option><option value="customers">Customers & marketing</option><option value="strategy">Strategy & finance</option><option value="operations">Operations & customer experience</option></select>
+            <select class="hub-field" id="task-assignee"><option value="">Unassigned</option><option>Founder 1</option><option>Founder 2</option><option>Founder 3</option></select>
+            <button class="hub-button" type="submit">Create shared task</button>
+          </form>
+        </section>
+        <section class="hub-panel">
+          <h2>Propose company memory</h2>
+          <p>Proposals are not visible to agents as approved facts until another founder approves them.</p>
+          <form id="memory-form">
+            <input class="hub-field" id="memory-category" placeholder="Category, e.g. customer_insight" required />
+            <textarea class="hub-field" id="memory-content" rows="3" placeholder="What did we learn or decide?" required></textarea>
+            <input class="hub-field" id="memory-source" placeholder="Source, date, and owner/context" required />
+            <button class="hub-button" type="submit">Submit for founder approval</button>
+          </form>
+        </section>
+      </aside>
+
+      <section>
+        <div class="hub-kpis">
+          <div class="hub-kpi"><strong id="kpi-tasks">–</strong><span>Open tasks</span></div>
+          <div class="hub-kpi"><strong id="kpi-memory">–</strong><span>Pending memory</span></div>
+          <div class="hub-kpi"><strong id="kpi-events">–</strong><span>Recent events</span></div>
+        </div>
+        <div class="hub-panel">
+          <h2>Shared company context</h2>
+          <div id="context-view" class="hub-muted">Connect to view the approved context snapshot, customer hypothesis, product scope and operating policies.</div>
+        </div>
+        <div class="hub-cols">
+          <section class="hub-panel">
+            <h2>Propose a founder decision</h2>
+            <form id="decision-form">
+              <input class="hub-field" id="decision-title" placeholder="Decision question" required />
+              <input class="hub-field" id="decision-options" placeholder="Options, separated by commas" required />
+              <input class="hub-field" id="decision-recommendation" placeholder="Recommendation" required />
+              <textarea class="hub-field" id="decision-rationale" rows="3" placeholder="Evidence and rationale" required></textarea>
+              <label class="hub-muted"><input type="checkbox" id="decision-unanimous" /> Reserved decision requiring all 3 founders</label><br /><br />
+              <button class="hub-button" type="submit">Submit decision proposal</button>
+            </form>
+          </section>
+          <section class="hub-panel"><h2>Decision review and votes</h2><div id="decision-list" class="hub-list"><p class="hub-muted">No decisions loaded.</p></div></section>
+        </div>
+        <div class="hub-cols">
+          <section class="hub-panel"><h2>Tasks and handoffs</h2><div id="task-list" class="hub-list"><p class="hub-muted">No tasks loaded.</p></div></section>
+          <section class="hub-panel"><h2>Memory review queue</h2><div id="memory-list" class="hub-list"><p class="hub-muted">No memory loaded.</p></div></section>
+        </div>
+        <div class="hub-cols">
+          <section class="hub-panel">
+            <h2>Invoke Knowledge Agent</h2>
+            <input class="hub-field" id="knowledge-question" placeholder="Ask about customer, product, strategy or policy" />
+            <button class="hub-button secondary" id="run-knowledge">Retrieve shared knowledge</button>
+            <pre class="agent-output" id="knowledge-output">Agent results will appear here.</pre>
+          </section>
+          <section class="hub-panel">
+            <h2>Invoke Operations Agent</h2>
+            <p>Generate a standup summary from the shared task board.</p>
+            <button class="hub-button secondary" id="run-operations">Summarize standup</button>
+            <pre class="agent-output" id="operations-output">Agent results will appear here.</pre>
+          </section>
+        </div>
+        <div class="hub-panel"><h2>Company event log</h2><div id="event-list" class="hub-list"><p class="hub-muted">No events loaded.</p></div></div>
+      </section>
+    </div>
+  </main>
+  <script src="/static/hub.js"></script>
+</body>
+</html>

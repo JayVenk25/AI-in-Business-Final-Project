@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Find recipe ideas using ingredients you already have, with dietary filters." />
+  <title>Pantry Recipe Finder | Company MVP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Pantry Recipe Finder home">
+      <span class="brand-mark">✳</span><span>pantry<span class="brand-light">made</span></span>
+    </a>
+    <nav><a href="#how-it-works">How it works</a><a class="nav-cta" href="#finder">Find a recipe <span>↗</span></a><a href="/hub">Company Hub</a></nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR KITCHEN, REIMAGINED</div>
+        <h1>Make something<br /><em>good</em> with what<br />you already have.</h1>
+        <p class="hero-text">Tell us what's in your kitchen. Choose the dietary preferences that matter to you. Get recipe ideas built around your ingredients, not a shopping list.</p>
+        <a class="button button-dark" href="#finder">Find my next meal <span>↘</span></a>
+        <div class="hero-meta"><span>✦ Ingredient-first</span><span>✦ Preference-aware</span><span>✦ No account needed</span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of fresh ingredients">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="ingredient ingredient-tomato"><span>●</span></div>
+        <div class="ingredient ingredient-avocado"><span>◉</span></div>
+        <div class="ingredient ingredient-leaf">✿</div>
+        <div class="ingredient ingredient-lemon">✺</div>
+        <div class="art-note note-one"><span class="note-icon">✓</span><span><b>Built around your pantry</b><small>Not another grocery list</small></span></div>
+        <div class="art-note note-two"><span class="note-spark">✦</span><span><b>Your preferences first</b><small>Filters before suggestions</small></span></div>
+        <div class="art-caption">A LITTLE LESS WASTE. A LOT MORE WHAT'S FOR DINNER.</div>
+      </div>
+    </section>
+
+    <section class="finder-section" id="finder">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><div class="eyebrow">LET'S GET COOKING</div><h2>What's in your kitchen?</h2></div>
+          <p>Start with a few ingredients. The more you add, the better we can match.</p>
+        </div>
+        <div class="finder-grid">
+          <form class="panel form-panel" id="recipe-form">
+            <div class="field-block">
+              <label class="field-label" for="ingredients">Your ingredients <span>01</span></label>
+              <p class="field-hint">Add ingredients separated by commas or on separate lines.</p>
+              <textarea id="ingredients" rows="4" placeholder="e.g. chickpeas, spinach, tomato, rice, onion" required></textarea>
+              <div class="field-actions"><button class="text-button" id="demo-pantry" type="button">✦ Try a sample pantry</button><span class="tiny-note">No need to list salt, pepper or oil</span></div>
+            </div>
+            <div class="field-block field-divider">
+              <div class="field-label">Dietary preferences <span>02</span></div>
+              <p class="field-hint">We'll only show recipes tagged for every preference you select.</p>
+              <div class="chip-grid" id="diet-options">
+                <label class="choice-chip"><input type="checkbox" value="vegetarian"><span>Vegetarian</span></label>
+                <label class="choice-chip"><input type="checkbox" value="vegan"><span>Vegan</span></label>
+                <label class="choice-chip"><input type="checkbox" value="pescatarian"><span>Pescatarian</span></label>
+                <label class="choice-chip"><input type="checkbox" value="gluten_free"><span>Gluten-free</span></label>
+                <label class="choice-chip"><input type="checkbox" value="dairy_free"><span>Dairy-free</span></label>
+                <label class="choice-chip"><input type="checkbox" value="egg_free"><span>Egg-free</span></label>
+                <label class="choice-chip"><input type="checkbox" value="nut_free"><span>Nut-free</span></label>
+              </div>
+            </div>
+            <div class="field-block field-divider">
+              <div class="field-label">Ingredients to avoid <span>03</span></div>
+              <p class="field-hint">Anything else you don't want in your recipe?</p>
+              <input id="avoid-ingredients" type="text" placeholder="e.g. mushrooms, cilantro, olives" />
+            </div>
+            <div class="field-block field-divider">
+              <div class="field-label">Allergen exclusions <span>04</span></div>
+              <p class="field-hint">Select any allergens to exclude from the listed recipe ingredients.</p>
+              <div class="allergen-grid" id="allergen-options">
+                <label><input type="checkbox" value="dairy"> Dairy</label>
+                <label><input type="checkbox" value="egg"> Eggs</label>
+                <label><input type="checkbox" value="wheat"> Wheat</label>
+                <label><input type="checkbox" value="gluten"> Gluten</label>
+                <label><input type="checkbox" value="peanuts"> Peanuts</label>
+                <label><input type="checkbox" value="tree_nuts"> Tree nuts</label>
+                <label><input type="checkbox" value="soy"> Soy</label>
+                <label><input type="checkbox" value="sesame"> Sesame</label>
+                <label><input type="checkbox" value="fish"> Fish</label>
+                <label><input type="checkbox" value="shellfish"> Shellfish</label>
+              </div>
+            </div>
+            <div class="form-footer">
+              <label class="servings-label" for="servings">Servings <select id="servings"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+              <button class="button button-green" type="submit" id="submit-button">Find my recipes <span>↗</span></button>
+            </div>
+            <p class="safety-note"><b>Food safety note:</b> Filters use the ingredients and allergen information in our recipe catalogue. They are not a guarantee that a dish is allergen-free. Always check product labels, substitutions and cross-contact risks, especially for severe allergies.</p>
+          </form>
+
+          <section class="results-panel" aria-live="polite">
+            <div class="results-topline"><div><div class="eyebrow">YOUR MATCHES</div><h3 id="results-title">A little inspiration</h3></div><span class="results-count" id="results-count">0 recipes</span></div>
+            <div class="empty-state" id="empty-state">
+              <div class="empty-illustration"><span>✳</span><i>◒</i><b>✦</b></div>
+              <h4>Your next favourite meal<br />starts here.</h4>
+              <p>Add a few ingredients and your preferences. We'll find a place to start.</p>
+              <div class="empty-tip"><span>TIP</span> Include one or two fresh ingredients and a pantry staple like rice, beans or pasta.</div>
+            </div>
+            <div class="loading-state hidden" id="loading-state"><div class="loader"></div><p>Finding your pantry matches...</p></div>
+            <div class="error-state hidden" id="error-state"></div>
+            <div class="recipe-list" id="recipe-list"></div>
+            <p class="catalog-note">MVP note: suggestions come from a curated recipe catalogue and a transparent ingredient-matching engine. The current version does not use a generative AI model.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section wrap" id="how-it-works">
+      <div class="eyebrow">A BETTER WAY TO DECIDE</div><h2>Four steps. Dinner, figured out.</h2>
+      <div class="steps-grid">
+        <div class="step-card"><span class="step-number">01</span><div class="step-icon">▤</div><h3>List what you have</h3><p>Start with ingredients already in your fridge, freezer or pantry.</p></div>
+        <div class="step-card"><span class="step-number">02</span><div class="step-icon">◈</div><h3>Set your preferences</h3><p>Choose dietary patterns, allergens and ingredients to leave out.</p></div>
+        <div class="step-card"><span class="step-number">03</span><div class="step-icon">✳</div><h3>Explore your matches</h3><p>See recipes ranked by how much of your pantry they use.</p></div>
+        <div class="step-card"><span class="step-number">04</span><div class="step-icon">♡</div><h3>Make it yours</h3><p>Check what's missing, follow the steps and make a meal your way.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="brand-mark">✳</span><span>pantry<span class="brand-light">made</span></span></a><span>Working product name · Company name TBD · Student MVP</span><a href="/hub">Company AI Hub ↗</a></div></footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

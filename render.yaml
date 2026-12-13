@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: pantry-company-mvp
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DB_PATH
+        value: /var/data/company_hub.db
+      - key: HUB_TOKENS
+        sync: false
+    disk:
+      name: pantry-company-data
+      mountPath: /var/data
+      sizeGB: 1
