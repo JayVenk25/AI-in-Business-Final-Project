@@ -97,6 +97,68 @@ The hub's shared source is the deployed REST API, not one person's chat history.
 
 The code supplies the common API and OpenAPI schema. The founders still need to configure provider-specific connectors/actions in the accounts they use. Do not claim two-client access until both clients have actually called the deployed hub successfully. If an AI tool cannot call REST/OpenAPI directly, use a lightweight API client or MCP wrapper that calls this same API; do not create a second disconnected source of truth.
 
+### Remote MCP Server (Antigravity & Claude)
+
+`mcp_server.py` exposes a standalone Streamable HTTP MCP server at `/mcp` (plus `/health`) that forwards every tool call and the caller's `Authorization: Bearer <founder-token>` header directly to the Company AI Hub REST API (`HUB_API_URL`, defaulting to `https://pantry-company-mvp.onrender.com`). No tokens are stored in `mcp_server.py`, and all founder identity and approval rules remain enforced by the hub API.
+
+**Exposed MCP tools:** `get_company_context`, `list_company_tasks`, `create_company_task`, `update_company_task`, `ask_knowledge_agent`, `run_operations_agent`.
+
+**Run locally:**
+
+```bash
+# Terminal 1: start the Company AI Hub API (or omit to target the deployed Render API)
+uvicorn app.main:app --port 8000
+
+# Terminal 2: start the MCP server on a separate port
+HUB_API_URL=http://127.0.0.1:8000 PORT=8001 python mcp_server.py
+```
+
+**Deploy as a separate Render Web Service:**
+
+- **Runtime:** Python 3 (same repository)
+- **Build Command:** `pip install -r requirements.txt`
+- **Start Command:** `python mcp_server.py`
+- **Health Check Path:** `/health`
+- **Environment Variables:** `HUB_API_URL=https://pantry-company-mvp.onrender.com` (`HOST` defaults to `0.0.0.0` and `PORT` is supplied by Render). Do not store `HUB_TOKENS` on the MCP service.
+
+**Configure Google Antigravity (`mcp_config.json`):**
+
+```json
+{
+  "mcpServers": {
+    "pantry-company-hub": {
+      "serverUrl": "https://<your-mcp-service>.onrender.com/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_FOUNDER_TOKEN>"
+      }
+    }
+  }
+}
+```
+
+**Configure Claude (Claude Code `.mcp.json` / `~/.claude.json` or Claude Connectors):**
+
+```json
+{
+  "mcpServers": {
+    "pantry-company-hub": {
+      "type": "http",
+      "url": "https://<your-mcp-service>.onrender.com/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_FOUNDER_TOKEN>"
+      }
+    }
+  }
+}
+```
+
+Or via Claude Code CLI:
+
+```bash
+claude mcp add --transport http pantry-company-hub https://<your-mcp-service>.onrender.com/mcp \
+  --header "Authorization: Bearer <YOUR_FOUNDER_TOKEN>"
+```
+
 ## 4. Deployment
 
 The included `Dockerfile` and `render.yaml` are a starting point for a Render web service. The example uses a small paid instance because the SQLite hub needs persistent storage; Render's free web services have an ephemeral filesystem and do not support persistent disks. Check current pricing before deploying. Create the service from the team's GitHub repository, configure the production environment variables, and confirm `/health`, `/`, `/hub` and `/docs` after deploy. Keep demo keys out of production. Add the instructor's access only after checking the course's required access method.
@@ -114,6 +176,7 @@ The tests cover the core dietary filtering, pantry ranking and hub approval/task
 ## 6. Repository map
 
 ```text
+mcp_server.py              Standalone Streamable HTTP MCP server (/mcp)
 app/
   main.py                  FastAPI application and REST routes
   recipes.py               Ingredient matching and dietary filtering
