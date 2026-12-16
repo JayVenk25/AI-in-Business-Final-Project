@@ -1,65 +1,32 @@
 # Company Charter
 
 **Company:** Pantry Pal LLC  
-**Working product name:** Pantry Pal  
+**Product Name:** Pantry Pal  
 **Founders:** Anika Chugh, Ahbijay Venkatesh, Alissa Yao  
 
 ## Purpose
 
 Pantry Pal is a meal planning app that helps users make practical meals using ingredients they already have, while respecting selected dietary preferences.
 
-## Customer and problem hypothesis
+## Who We Serve
 
-**Primary customer hypothesis:** College students and other budget-conscious people who cook at home.
+Our target market includes busy young adults who cook for themselves, but struggle to find the time to decide what to make with the ingredients that they have. This mostly targets college students who are busy with work, classes, and other commitments that may prevent them from eating the way they want to.
 
-**Problem hypothesis:** People often have ingredients available but struggle to decide what to cook. They search for recipes that require additional groceries, overlook ingredients they already own, or have difficulty finding options that fit their dietary preferences.
+## The Problem We Solve
 
-This is an unvalidated hypothesis. It must not be described as a proven customer problem until the team has completed and recorded customer discovery.
+A common struggle that most busy, young adults experience is having limited ingredients and not knowing what to cook. They then search for recipes that often require additional groceries that they do not have. Even if they have all the ingredients, the recipe might not work with their dietary restrictions. 
+The next night, the same issues occur with different ingredients but the same preferences. Our goal is to make this process as painless as possible.
 
-## Product
+## How Pantry Pal Works
 
-A simple web app where a person:
-1. Enters ingredients available at home.
-2. Selects dietary preferences, allergen exclusions and ingredients they dislike or avoid.
-3. Receives recipe ideas ranked by pantry match.
-4. Sees missing core ingredients, prep time, servings and cooking steps.
+Pantry Pal is a simple web app where a user enters ingredients available at home, selects dietary preferences, allergen exclusions and ingredients they dislike or avoid. They then receive recipe ideas that work with what they have. Users are also given the opportunity to save recipes they want to make again.
 
-## Value proposition
+## Initial Business Model
 
-**Turn what is already in your kitchen into recipe ideas that fit the preferences you select.**
-
-The product's proposed distinction is ingredient-first discovery with explicit dietary filters and a transparent list of what is still missing.
-
-## Initial positioning
-
-For people who cook at home and need inspiration, Pantry Recipe Finder is a pantry-based recipe discovery tool. Unlike a general recipe search, it begins with the user's ingredients and filters the catalogue against selected preferences and exclusions.
-
-This positioning is a hypothesis to test against recipe search engines, existing recipe apps, social media and the user's current decision process.
-
-## MVP boundaries
-
-**Included:** ingredient entry, a small recipe catalogue, diet and allergen filters, ranked matches, missing-ingredient display, preparation steps and mobile-friendly web UI.
-
-**Not included:** medical or nutrition advice, certified halal/kosher status, guaranteed allergen-free preparation, user profiles, barcode scanning, grocery delivery or payments.
-
-## Initial business model hypothesis
-
-A free core product, with a possible paid tier for saved pantry profiles, meal plans or shopping lists if customer research demonstrates repeat use and willingness to pay. Pricing is not yet validated.
-
-## Principles
-
-- Build around observed customer behaviour, not assumptions.
-- Do not store sensitive personal information or long-term health/diet profiles in the MVP.
-- Treat allergy filters as informational and never guarantee safety.
-- Keep founders accountable for strategic decisions and agents accountable only within approved limits.
-- Record sources, dates, owners and approval status for company memory.
+Pantry Pal includes a free core product, with a possible paid tier for meal plans or shopping lists if customer research demonstrates willingness to pay. Pricing is not yet decided.
 
 ## Approval
 
-This charter becomes the team's approved company charter only after all three founders have reviewed and agreed. Record that approval in the Company AI Hub and the decision log.
-
-| Founder | Name | Approval date |
-|---|---|---|
-| Founder 1 | [Name] | [Date] |
-| Founder 2 | [Name] | [Date] |
-| Founder 3 | [Name] | [Date] |
+Anika Chugh
+Abhijay Venkatesh
+Alissa Yao
