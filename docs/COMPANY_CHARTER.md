@@ -27,6 +27,6 @@ Pantry Pal includes a free core product, with a possible paid tier for meal plan
 
 ## Approval
 
-Anika Chugh
-Abhijay Venkatesh
-Alissa Yao
+Anika Chugh  
+Abhijay Venkatesh  
+Alissa Yao  
