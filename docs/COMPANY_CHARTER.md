@@ -1,8 +1,8 @@
 # Company Charter
 
-**Company:** Pantry Pal LLC
-**Working product name:** Pantry Pal 
-**Founders:** Anika Chugh, Ahbijay Venkatesh, Alissa Yao
+**Company:** Pantry Pal LLC  
+**Working product name:** Pantry Pal  
+**Founders:** Anika Chugh, Ahbijay Venkatesh, Alissa Yao  
 
 ## Purpose
 
