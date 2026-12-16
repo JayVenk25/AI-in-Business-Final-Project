@@ -1,13 +1,12 @@
 # Company Charter
 
-**Company:** [COMPANY NAME TBD]  
-**Working product name:** Pantry Recipe Finder (temporary label only)  
-**Founders:** Founder 1, Founder 2, Founder 3  
-**Status:** Initial hypothesis. Founders must approve this charter.
+**Company:** Pantry Pal LLC
+**Working product name:** Pantry Pal 
+**Founders:** Anika Chugh, Ahbijay Venkatesh, Alissa Yao
 
 ## Purpose
 
-Help people make practical meals from ingredients they already have, while respecting dietary preferences and ingredient exclusions they select.
+Pantry Pal is a meal planning app that helps users make practical meals using ingredients they already have, while respecting selected dietary preferences.
 
 ## Customer and problem hypothesis
 
