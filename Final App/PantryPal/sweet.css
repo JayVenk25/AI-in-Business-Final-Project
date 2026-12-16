@@ -1,0 +1,42 @@
+@font-face{font-family:Fraunces;src:url(0.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Nunito;src:url(2.ttf);font-display:swap}
+@font-face{font-family:Nunito;src:url(3.ttf);font-weight:700;font-display:swap}
+body{background:#fffaf1;color:#203e2d;font:16px Nunito,sans-serif}
+header{background:#fffaf1;border-color:#f1dfca}
+h1,h2,h3,strong{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.045em}
+strong{display:flex;align-items:center;gap:9px;color:#345f40}
+
+nav button,.primary,select,.chips button{border-radius:24px;font-weight:700}
+
+.active,button.active,.primary{background:#426c48;border-color:#426c48;color:white}
+button:hover,select:hover{background:#fff0df}.primary:hover{background:#284b36}
+section{background:#d4b393;padding:48px;border-radius:32px;border:1px solid #c4a080}
+
+section p,small,li,p,.line{color:#415c48}
+section p{font-weight:bold;color:#203e2d}section i{color:#294e34}i{font-style:normal;color:#345f40}
+aside,article,dialog,.empty{border-radius:24px;border:1px solid #ebd7c3;box-shadow:0 5px 0 #f3e6d6;background:#fffefa}
+button,input,select{border-color:#e5cebd}
+#items button,.tag{background:#e0efce;color:#345a31}
+#tips button{background:#fff6e8;font-size:14px;padding:6px 10px}
+#tips button:hover{background:#ead4bc}
+hr{border-color:#efddcd}
+.empty{background:#fff5df;padding:28px 6%}
+
+.empty h3{font-size:26px}.empty p{max-width:385px;margin:auto}
+.dish{background:#e1c7aa;border-radius:0;letter-spacing:0}
+article:nth-child(3n+2) .dish{background:#e2eed6}
+article:nth-child(3n) .dish{background:#ffedbb}
+.save{color:#426c48}.save[aria-pressed=true]{background:#dcebd6}
+#generate:disabled,#generate:disabled+small{display:none}
+#generate{font-size:14px}
+dialog{color:#203e2d}
+@media(max-width:900px){section{padding:32px 22px 40px}section p{max-width:52%}}
+@media(max-width:660px){section{text-align:center;background-position:center bottom 17px;background-size:225px auto;padding:18px 10px 130px}section p{max-width:none;margin:5px 0;font-size:14px}h1{font-size:34px}strong{font-size:22px}nav button{font-size:12px}main{width:93%}.layout{margin-top:18px}aside{padding:18px}}
+section{text-align:center;padding:30px 16px}
+section p{max-width:none;margin-top:6px}
+.save{font-size:13px;padding:5px 10px;border-radius:20px;font-weight:bold;top:12px;right:12px;background:#eef4e8}
+.info{padding:18px}.info h3{margin-top:18px}
+.tag{display:inline-block;max-width:calc(100% - 58px)}
+article>button:last-child{height:100%;background:#fffefa}
+article>button:last-child:hover{background:#f6faef}
+.layout>div{min-width:0}
