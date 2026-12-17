@@ -61,6 +61,37 @@ for(let mask=0;mask<128;mask++){
 }
 chooseDevice('Any');assert.equal(localStorage.palKitchen,'null')
 console.log('Appliance checks passed')
+for(const [name,row] of Object.entries(measures)){
+ assert.equal(row.split('|').length,groups[name].split('|').length,name)
+}
+for(const [k,g] of type)if(g!=='extra')assert(nutrients.has(k),k)
+for(const r of recipes){
+ assert(nutrition(r)?.every(Number.isFinite),r.name)
+ assert(mealTypes(r).length)
+ console.log(r.name,nutrition(r))
+}
+assert.deepEqual(nutrition(recipes[8]),[144,13,1,10])
+assert.equal(nutrition(recipes[15])[0],249)
+assert.equal(nutrition(recipes[16])[0],257)
+diet=[];pantry=['rice','chicken','banana','oats','eggs','tomatoes','avocado','spinach','bread','milk','flour','water']
+for(const m of mealNames.slice(1)){
+ chooseMeal(m)
+ assert(visible.length,m)
+ assert(visible.every(r=>mealTypes(r).includes(m)&&safe(r)&&nutrition(r)?.every(Number.isFinite)))
+ openRecipe(0);assert($('detail').innerHTML.includes('Estimated nutrition per serving'))
+}
+chooseMeal('Lunch')
+assert(!visible.some(r=>r.name.includes('Pancakes')))
+assert(visible.some(r=>r.keys.includes('chicken')))
+$('sort').selectedIndex=3;render()
+assert(visible.every((r,i)=>!i||nutrition(visible[i-1])[1]>=nutrition(r)[1]))
+$('sort').selectedIndex=4;render()
+assert(visible.every((r,i)=>!i||nutrition(visible[i-1])[0]<=nutrition(r)[0]))
+chooseDevice('No cooking');toggle(diet,'Vegan')
+assert(visible.length&&visible.every(r=>r.device===cold&&r.keys.every(allowed)))
+favs=[];saveCard(0);$('saved').onclick();assert.equal(visible.length,1)
+chooseMeal('Dinner');assert(visible.every(r=>mealTypes(r).includes('Dinner')))
+console.log('Meal and nutrition checks passed')
 
 })
 `)

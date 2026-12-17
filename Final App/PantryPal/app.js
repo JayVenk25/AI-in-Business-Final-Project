@@ -248,21 +248,112 @@ if(r.generated&&!custom.some(x=>x.id===r.id)){custom.push(r);localStorage.palCus
 toggle(favs,r.id)
 }
 function filteredOut(){return pantry.filter(k=>type.has(k)&&!allowed(k))}
+
+// Approximate kcal, protein, carbohydrate and fat (g) per default recipe measure.
+// Group order follows the ingredient dictionary. Explicit overrides below handle other portions.
+const measures={
+ grain:'205 4.3 44.5 .4|220 8 43 1.3|222 8 39 3.6|220 7 40 3|176 6 36 .3|210 7 42 1|193 3.5 44 .7|220 8 43 1|190 5 26 7',
+ tuber:'116 3 26 .2|114 2 27 .1|63 1 16 .1|58 2 13 .2',
+ veg:'16 1.3 3 .2|26 .6 6 .1|20 .7 5 .2|10 .7 2 .2|4 .4 .6 .1|8 1 1 .1|13 1.5 2.5 .1|9 .6 1 .3|72 2.5 16 1|67 4 12 .3|16 1 4 .1|11 .6 3 0|13 1 3 .1|10 .4 2 .1|19 1.5 4 .1|7 .4 1.5 .1|40 2 8 .3',
+ fresh:'16 .8 3.5 .2|120 1.5 6.4 11|8 .3 2 0|4 .3 1 0|3 .3 .4 .1|9 .4 2 .1|77 .6 4 7|9 .4 2 .1',
+ flavor:'13 .6 3 0|4 .1 1 0|2 .1 .4 0|1 0 .1 0|4 .1 1 0|4 .1 1 0|5 .1 1 0|1 0 0 0|1 .1 .2 0|4 .1 1 0',
+ meat:'136 26 0 3|230 23 0 15|200 23 0 11|130 27 0 2|172 22 0 9|340 16 2 30|190 24 0 10|240 24 0 16|470 14 2 45|160 22 2 7|162 20 0 9',
+ fish:'235 23 0 15|96 23 0 .6|115 23 0 2|93 20 0 .8|109 23 0 2|125 27 0 1|100 21 0 1|90 19 0 1|78 14 4 .6|96 23 0 .6|97 13 4 2.5|84 14 3 1',
+ plant:'135 7.3 22.5 2|115 7.5 20 .5|114 7.6 20 .5|112 7.7 20 .4|115 9 20 .4|145 16 4 8|94 9 7 4|123 8 22 .6|125 9 23 .5',
+ egg:'144 12.6 .8 9.6',
+ dairy:'57 3.5 .5 4.7|57 3.5 .5 4.7|42 3.5 .5 3|43 3.8 .4 2.9|50 2.7 .7 4|100 2 2 10|52 3 0 4',
+ toast:'80 3 15 1|140 4 24 4|270 10 53 1.5|165 5 33 1|150 4 25 4',
+ fruit:'67 .8 17 .2|32 .2 8 .1|42 .5 11 .2|25 .5 6 .2|50 .7 12 .3|30 .7 7 .2|52 .5 14 .1|41 .5 11 .1|43 .9 11 .1|40 .3 11 .1|32 .7 7 .4|35 .5 8 .3|23 .5 6 .1',
+ creamy:'75 4 6 4|75 12 4 1|100 13 5 3',
+ crunch:'19 .7 3.4 .4|35 1 5 1.5|52 2 2 4.5|48 1 1 5|52 2 2 4.5|95 4 3.5 8|64 0 17 0|49 1.6 3 4|47 .6 1 5|45 1.6 2 3.6|54 1 1.5 5|62 1.3 1 6|57 1 1 6|64 .7 1 7|98 3.4 3 9|94 3 5 8|52 1.6 2 4.5'
+}
+const nutrients=new Map()
+for(const [group,line] of Object.entries(measures)){
+ const names=groups[group].split('|')
+ line.split('|').forEach((v,i)=>nutrients.set(names[i],v.split(' ').map(Number)))
+}
+for(const [food,values] of Object.entries({milk:[61,4,6,2.4],'almond milk':[16,.5,.7,1.3],'soy milk':[40,3.5,2,2],water:[0,0,0,0],oil:[40,0,0,4.5],flour:[228,6.5,48,.6]}))nutrients.set(food,values)
+const portions={'1 egg':[72,6.3,.4,4.8],'1 banana':[105,1.3,27,.4],'1 tomato':[22,1,5,.2],'½ onion':[22,.6,5,0],'½ lemon':[9,.3,3,0],'1 clove garlic':[4,.2,1,0],'2 cloves garlic':[9,.4,2,0],'2 green onions':[10,.6,2,0],'6 leaves basil':[1,.1,.1,0],'4 leaves basil':[1,0,.1,0],'2 oz egg-free pasta':[200,7,42,1],'4 oz chicken':[187,35,0,4],'⅓ cup dry rice':[225,4.5,50,.5],'½ cup oats':[152,5,27,3]}
+function nutrition(r){
+ const total=[0,0,0,0]
+ for(const [i,k] of r.keys.entries()){
+  const label=r.list[i]
+  const amount=r.generated&&k==='chicken'?nutrients.get(k):portions[label]||nutrients.get(k)
+  if(!amount)return null
+  const multiplier=k==='tomatoes'&&label.startsWith('2 cups')?4:['tomatoes','spinach','chickpeas'].includes(k)&&label.startsWith('1 cup ')?2:1
+  amount.forEach((value,j)=>total[j]+=value*multiplier)
+ }
+ return total.map(x=>Math.round(x))
+}
+function macros(r,full=false){
+ const values=nutrition(r)
+ if(!values)return '<small>Nutrition estimate unavailable</small>'
+ const [kcal,p,c,f]=values
+ if(!full)return '<small class="summary">'+kcal+' kcal · '+p+' g protein<br>'+c+' g carbs · '+f+' g fat</small>'
+ return '<h4>Estimated nutrition per serving</h4><div class="macros">'+['Calories','Protein','Carbs','Fat'].map((label,i)=>'<div><b>'+values[i]+(i?' g':' kcal')+'</b>'+label+'</div>').join('')+'</div><small>Based on the listed amounts for one serving. Brands and preparation vary. Optional seasonings are excluded. Bread servings use one slice.</small>'
+}
+let meal='All meals'
+const mealNames=['All meals','Breakfast','Lunch','Dinner','Snacks']
+const mealTags=['LD','LD','LD','LD','BL','LD','LD','LD','B','BLD','BLS','LS','LD','BL','BLS','B','BS','LS']
+function tags(r){
+ if(Number.isInteger(r.id))return mealTags[r.id]
+ if(r.id==='cakes')return 'B'
+ if(r.id==='smoothie')return 'BS'
+ if(r.id==='rice-pot')return 'LD'
+ const any=g=>r.keys.some(has(g))
+ if(any('fruit creamy'))return 'BS'
+ if(any('fish meat'))return 'LD'
+ if(any('egg'))return any('grain tuber')?'BLD':'BL'
+ if(any('grain tuber'))return 'LD'
+ if(any('toast'))return 'BLS'
+ if(any('plant'))return 'LDS'
+ return 'LS'
+}
+function mealTypes(r){return mealNames.slice(1).filter(label=>tags(r).includes(label[0]))}
+function chooseMeal(m){meal=m;aiRecipe=null;variation=0;$('status').textContent='';render()}
+function mealBar(){
+ $('meals').replaceChildren(...mealNames.map(m=>{
+ const b=document.createElement('button')
+ b.textContent=m;b.classList.toggle('active',m===meal);b.setAttribute('aria-pressed',String(m===meal));b.onclick=()=>chooseMeal(m);return b
+ }))
+}
+function mealIdeas(){
+ const patterns={
+ Breakfast:[['egg veg dairy flavor','Skillet'],['fruit creamy crunch','Fruit Bowl'],['toast egg fresh','Toast']],
+ Lunch:[['toast meat plant fresh dairy','Toast'],['fresh veg plant fish flavor','Salad'],['grain meat plant veg flavor','Bowl']],
+ Dinner:[['meat fish tuber veg flavor','Skillet'],['grain plant meat fish veg dairy','Bowl']],
+ Snacks:[['fruit crunch creamy','Fruit Bowl'],['toast fresh dairy','Toast'],['fresh veg plant','Salad']]
+ }
+ const results=[]
+ for(const [order,style] of patterns[meal]||[]){
+ const keys=[]
+ for(const group of order.split(' ')){
+ if(group==='fish'&&keys.some(has('meat')))continue
+ const food=pantry.find(k=>type.get(k)===group&&usableFood(k))
+ if(food)keys.push(food)
+ }
+ if(keys.length<2||style==='Toast'&&!keys.some(has('toast'))||!keys.some(has('egg grain tuber meat fish fresh toast fruit plant veg creamy')))continue
+ results.push(compose(keys,style))
+ }
+ return results
+}
+
 function render(){
+mealBar()
 showKitchen()
 localStorage.pantryPal=JSON.stringify([pantry,diet,favs])
 chips('items',pantry,pantry,' ×');chips('tips',vocab.filter(x=>!pantry.includes(x)&&x!=='salt').slice(0,12),pantry,' +');chips('diets',options,diet)
 $('heading').textContent=savedOnly?'Saved recipes':'Recipes for you'
 $('saved').classList.toggle('active',savedOnly);$('find').classList.toggle('active',!savedOnly)
-let a=savedOnly?[...extraRecipes(),...custom,...recipes].filter(r=>favs.includes(r.id)):[...generated(),...recipes,...custom.filter(r=>favs.includes(r.id))]
-visible=a.filter((r,i)=>safe(r)&&a.findIndex(x=>x.id===r.id)===i).map(adapt).filter(Boolean)
-visible.sort((a,b)=>[Number(!!b.ai)-Number(!!a.ai)||b.keys.length-a.keys.length,a.time-b.time,a.keys.length-b.keys.length][$('sort').selectedIndex])
-$('cards').innerHTML=visible.map((r,i)=>`<article><button class=save aria-label="Save ${r.name}" aria-pressed="${favs.includes(r.id)}" onclick="saveCard(${i})">${favs.includes(r.id)?'Saved':'Save'}</button><button style="display:block;padding:0;text-align:left;width:100%;border:none" onclick="openRecipe(${i})"><div class=info><span class=tag>${r.ai?'On-device AI':r.generated?'Pantry creation':'Ready to cook'}</span><h3>${r.name}</h3><div class=line>${r.time} min · ${r.keys.length} ingredients</div><small><b>${r.device}</b></small><small>${r.keys.join(' · ')}</small></div></button></article>`).join('')||'<div class=empty><h3>'+(savedOnly?'No saved matches':pantry.length?'Try another main ingredient':'What’s in your kitchen?')+'</h3><p>'+(savedOnly?'Saved dishes appear when their ingredients, appliances and filters match.':pantry.length?'No compatible dish yet. Check your appliances and filters or add another ingredient.':'Type a list like chicken, rice, broccoli or tap the quick buttons. Seasonings are optional.')+'</p></div>'
+let a=savedOnly?[...extraRecipes(),...custom,...recipes].filter(r=>favs.includes(r.id)):[...mealIdeas(),...generated(),...recipes,...custom.filter(r=>favs.includes(r.id))]
+visible=a.filter((r,i)=>safe(r)&&a.findIndex(x=>x.id===r.id)===i).map(adapt).filter(Boolean).filter(r=>meal==="All meals"||mealTypes(r).includes(meal))
+visible.sort((a,b)=>[Number(!!b.ai)-Number(!!a.ai)||b.keys.length-a.keys.length,a.time-b.time,a.keys.length-b.keys.length,(nutrition(b)?.[1]||0)-(nutrition(a)?.[1]||0),(nutrition(a)?.[0]??Infinity)-(nutrition(b)?.[0]??Infinity)][$('sort').selectedIndex])
+$('cards').innerHTML=visible.map((r,i)=>`<article><button class=save aria-label="Save ${r.name}" aria-pressed="${favs.includes(r.id)}" onclick="saveCard(${i})">${favs.includes(r.id)?'Saved':'Save'}</button><button style="display:block;padding:0;text-align:left;width:100%;border:none" onclick="openRecipe(${i})"><div class=info><span class=tag>${r.ai?'On-device AI':r.generated?'Pantry creation':'Ready to cook'}</span><h3>${r.name}</h3><div class=line>${r.time} min · ${r.keys.length} ingredients</div><small class=category>${mealTypes(r).join(" · ")}</small><small><b>${r.device}</b></small><small>${r.keys.join(' · ')}</small>${macros(r)}</div></button></article>`).join('')||'<div class=empty><h3>'+(savedOnly?'No saved matches':pantry.length&&meal!=='All meals'?'No matches for '+meal.toLowerCase():pantry.length?'Try another main ingredient':'What’s in your kitchen?')+'</h3><p>'+(savedOnly?'Saved dishes appear when their ingredients, appliances and filters match.':pantry.length?'Try All meals or add another ingredient. Your dietary and appliance filters stay on.':'Type a list like chicken, rice, broccoli or tap the quick buttons. Seasonings are optional.')+'</p></div>'
 let unknown=pantry.filter(k=>!type.has(k));$('unknown').textContent=[unknown.length?'Skipped unrecognized items: '+unknown.join(', '):'',filteredOut().length?'Filtered out: '+filteredOut().join(', '):''].filter(Boolean).join(' · ')
 $('generate').disabled=!pantry.some(allowed)
 }
 function openRecipe(i){
-let r=visible[i];$('detail').innerHTML=`<div class=row><h2>${r.name}</h2><button onclick="$('detail').close()" aria-label=Close>×</button></div><p>1 serving · ${r.time} minutes · ${r.device}</p><h4>Ingredients</h4><ul>${r.list.map(x=>'<li>'+x+'</li>').join('')}</ul><small>Seasonings are optional. Check quantities and labels, especially for egg-free pasta and vegan bread. Use cooked grains, pasta and legumes unless otherwise specified. Choose products that match your filters.</small><h4>Method</h4><ol>${r.steps.map(x=>'<li>'+x+'</li>').join('')}</ol>`;$('detail').showModal()
+let r=visible[i];$('detail').innerHTML=`<div class=row><h2>${r.name}</h2><button onclick="$('detail').close()" aria-label=Close>×</button></div><p>1 serving · ${r.time} minutes · ${r.device}</p><p>${mealTypes(r).join(" · ")}</p>${macros(r,true)}<h4>Ingredients</h4><ul>${r.list.map(x=>'<li>'+x+'</li>').join('')}</ul><small>Seasonings are optional. Check quantities and labels, especially for egg-free pasta and vegan bread. Use cooked grains, pasta and legumes unless otherwise specified. Choose products that match your filters.</small><h4>Method</h4><ol>${r.steps.map(x=>'<li>'+x+'</li>').join('')}</ol>`;$('detail').showModal()
 }
 $('generate').onclick=async()=>{
 let btn=$('generate'),status=$('status'),session
@@ -273,7 +364,7 @@ let model=globalThis.LanguageModel
 if(!foods.length||!model||await model.availability()==='unavailable')throw Error()
 session=await model.create({monitor:m=>m.addEventListener('downloadprogress',e=>status.textContent='Downloading browser model · '+Math.round(e.loaded*100)+'%')})
 let schema={type:'object',properties:{ingredients:{type:'array',items:{type:'string',enum:foods}},style:{type:'string',enum:styles.map(s=>s.name)}},required:['ingredients','style'],additionalProperties:false}
-let plan=JSON.parse(await session.prompt('Create one appealing dish using only a compatible subset of '+foods.join(', ')+'. Choose a cooking style. Toast requires bread or flatbread. Return JSON with ingredients and style.',{responseConstraint:schema}))
+let plan=JSON.parse(await session.prompt('Create one appealing dish for '+meal+' using only a compatible subset of '+foods.join(', ')+'. Choose a cooking style. Toast requires bread or flatbread. Return JSON with ingredients and style.',{responseConstraint:schema}))
 let keys=[...new Set(plan.ingredients)]
 if(!keys.length||!keys.every(k=>foods.includes(k)&&pantry.includes(k)&&usableFood(k))||!styles.some(s=>s.name===plan.style)||((plan.style==='Toast')!==keys.some(has('toast'))))throw Error()
 aiRecipe={...compose(keys,plan.style),ai:true};savedOnly=false;status.textContent='Your browser AI selected the ingredients and cooking style.'
