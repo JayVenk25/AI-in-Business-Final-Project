@@ -1,0 +1,66 @@
+{
+  "company": {
+    "name": "Pantry Pal",
+    "status": "student-company prototype; charter and operating agreement signed; hub context approval pending; legal entity status unverified",
+    "purpose": "Help people turn the ingredients they already have into practical recipes that fit their dietary preferences and ingredient exclusions."
+  },
+  "customer": {
+    "primary_hypothesis": "College students and other budget-conscious people who cook at home and want to use ingredients they already have.",
+    "problem_hypothesis": "People have ingredients in their kitchens but struggle to decide what to cook, waste food, or spend time searching for recipes that do not fit their dietary needs.",
+    "validation_status": "UNVALIDATED. This is a starting hypothesis, not a finding from customer interviews.",
+    "discovery_targets": ["Georgia Tech students who cook", "students living off campus", "people with recurring dietary preferences who prepare meals at home"]
+  },
+  "product": {
+    "working_name": "Pantry Pal",
+    "one_line_value_proposition": "Enter ingredients, choose dietary preferences and exclusions, and get ranked recipe ideas based on what is already in the kitchen.",
+    "mvp_features": [
+      "Ingredient entry with common aliases and unrecognized-item feedback",
+      "Thirteen dietary and named-ingredient filters",
+      "Appliance selection for seven appliances or no-cook preparation",
+      "Curated recipes and local template-based suggestions, with optional browser AI",
+      "Recipe instructions, preparation time, ingredient lists, sorting and saved recipes",
+      "No account required; pantry, preference, and saved-recipe state is stored in browser local storage and is not sent to the Company AI Hub"
+    ],
+    "out_of_scope_for_mvp": ["Barcode scanning", "Grocery delivery", "Nutrition or medical advice", "User accounts and long-term dietary profiles", "Guaranteed allergen-free preparation", "Automatic pantry inventory from receipts"],
+    "recipe_data_note": "The MVP uses a small curated recipe catalogue and local template-based suggestions. Optional browser AI can select an ingredient subset and cooking style; it is not a hosted LLM service."
+  },
+  "business_model": {
+    "model_hypothesis": "Freemium consumer app. Core pantry matching remains free; a possible paid tier could add saved household profiles, meal plans and shopping lists.",
+    "pricing_status": "UNVALIDATED. Do not present a price as customer-tested.",
+    "revenue_hypothesis": "Optional low-cost subscription after evidence of repeated use."
+  },
+  "positioning": {
+    "category": "Pantry-based recipe discovery",
+    "differentiation_hypothesis": "Ingredient-first suggestions combined with dietary filters, appliance choices and cooking instructions.",
+    "alternatives_to_test": ["General recipe search", "Recipe apps with ingredient filters", "Search engines and social-media recipe videos", "Deciding what to cook without an app"]
+  },
+  "architecture": {
+    "product_stack": "Standalone HTML, CSS, and JavaScript app in Final App/PantryPal; curated recipes and local recipe generation; optional browser-based language model. Pantry and preference state is stored in browser local storage.",
+    "company_ai_hub": "FastAPI REST API with SQLite persistence for context, provenance-aware memory proposals, decisions, tasks and an append-only event log.",
+    "shared_agents": ["Knowledge Agent", "Operations Agent"],
+    "cross_tool_access": "OpenAPI-described REST endpoints with per-founder bearer tokens. A team can configure more than one AI client against the same API.",
+    "repository": "Project Git repository exists; founders must confirm the remote contains the final files and grant the instructor access."
+  },
+  "policies": {
+    "privacy": "The app has no account or server-side user history. Pantry, dietary selection and saved-recipe state are stored in browser local storage and are not sent to the company hub. Do not collect identifiable profiles, health records or long-term dietary histories.",
+    "dietary_safety": "Diet tags and listed allergens are informational filters, not a safety guarantee. Ingredient labels, brands, substitutions and cross-contact vary. People with allergies must independently verify every ingredient and preparation environment.",
+    "agent_governance": "Agents may retrieve approved context, draft recommendations and create routine tasks. They may not approve strategic decisions or write approved company memory without a founder approval action.",
+    "secret_management": "Never commit API tokens, database credentials or other secrets to the repository or browser code."
+  },
+  "founder_structure": {
+    "founders": ["Founder 1", "Founder 2", "Founder 3"],
+    "roles": {
+      "Founder 1": "Product and Engineering; Strategy and Finance (per operating agreement)",
+      "Founder 2": "Customers and Marketing (per operating agreement)",
+      "Founder 3": "Operations and Customer Experience (per operating agreement)"
+    },
+    "ownership": "Equal one-third ownership as recorded in the signed operating agreement (displayed as 33.33% each; legal entity status unverified)."
+  },
+  "known_decisions": [
+    {
+      "id": "DRAFT-001",
+      "decision": "Build an app that accepts a home ingredient list and recommends recipes filtered by dietary preferences and restrictions.",
+      "status": "Founder idea supplied; formal team approval should be recorded in the hub before treating this as an approved company decision."
+    }
+  ]
+}
