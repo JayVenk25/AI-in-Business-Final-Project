@@ -1,18 +1,29 @@
-# [COMPANY NAME TBD] | Pantry Recipe Finder (working title)
+# Pantry Pal | Student Company Project
 
-A repo-ready student-company MVP for MGT 4803-D's AI-Native Company Lab. This package contains a working ingredient-first recipe app and a small API-backed Company AI Hub.
+A student-company project for MGT 4803-D's AI-Native Company Lab. The final customer-facing product is the standalone Pantry Pal app in `Final App/PantryPal/`. This repository also contains a FastAPI Company AI Hub and a separate supporting recipe API/UI under `app/`.
 
 **What is implemented:**
-- A responsive web app where a user enters ingredients, selects dietary preferences and allergen exclusions, and receives ranked recipe ideas.
-- A curated recipe catalogue and transparent matching algorithm. The current product MVP does **not** use a hosted generative AI model.
+- A standalone recipe app with a curated catalog, ingredient-based suggestions, dietary filters, appliance choices, saved recipes and optional browser-based AI.
+- A FastAPI recipe API and lightweight recipe UI under `app/`; these are separate from the final standalone product.
 - A shared Company AI Hub with a single REST API and SQLite persistence for company context, provenance-aware memory proposals, decisions, task ownership/status, agent invocation and an event log.
 - Two reusable shared agents: Knowledge Agent and Operations Agent.
 - Founder-token authentication and a hub page to create tasks, propose/review memory, invoke agents and see the activity trail.
-- Draft company documents, interview materials, operating templates, deployment files and a final-presentation deck.
+- Company strategy, architecture, governance, customer discovery, and collaboration records, plus deployment files and the current presentation.
 
-**What is not completed by code:** real customer interviews, founder ratification, a real GitHub repository, deployment to an account owned by the team, configuration of two separate AI clients against the same deployed API, and authentic collaboration evidence. Those require the founders to act. Use `docs/FINAL_WEEK_CHECKLIST.md` as the handoff list.
+**What still requires founder action:** approve the Hub context, reconcile customer metrics against primary records, verify collaboration evidence links, configure two distinct AI clients against the same deployed hub, and confirm instructor access. Use `docs/FINAL_WEEK_CHECKLIST.md` as the handoff list. Do not treat hypotheses or sample workflows as validated evidence.
 
-## 1. Run locally
+## Final product
+
+Open `Final App/PantryPal/index.html` locally or host the contents of `Final App/PantryPal/` as a static site. The optional browser AI depends on browser support; the app's local recipe suggestions do not. `project.html` describes the product study and links to the blank `pilot.csv`. The app stores pantry, dietary preference and saved-recipe state in the browser's local storage; it does not send those values to the Company AI Hub. On shared devices, clear the browser's site data after use.
+
+Run the app's built-in checks from its directory:
+
+```bash
+cd "Final App/PantryPal"
+node checks.cjs
+```
+
+## FastAPI service and Company AI Hub
 
 Requires Python 3.10+ (Python 3.12 recommended).
 
@@ -25,13 +36,13 @@ uvicorn app.main:app --reload
 ```
 
 Open:
-- Product: http://127.0.0.1:8000/
+- Supporting recipe UI: http://127.0.0.1:8000/
 - Company AI Hub: http://127.0.0.1:8000/hub
 - Interactive API docs: http://127.0.0.1:8000/docs
 - OpenAPI schema: http://127.0.0.1:8000/openapi.json
 - Health check: http://127.0.0.1:8000/health
 
-The app uses a curated local recipe file (`app/data/recipes.json`). No API key is required. Hub records persist in `data/company_hub.db` unless `DB_PATH` is changed.
+The supporting API uses a curated recipe file (`app/data/recipes.json`). No API key is required. Hub records persist in `data/company_hub.db` unless `DB_PATH` is changed. The final product in `Final App/PantryPal/` is a separate static app and does not use this API.
 
 ### Local demo founder tokens
 
@@ -53,7 +64,7 @@ Memory proposals require approval from a founder other than the proposer. Standa
 
 Set `APP_ENV=production`. In production the hub will refuse authenticated requests if `HUB_TOKENS` is not configured. Do not commit `.env`, credentials or tokens to GitHub. Restrict CORS to the deployed domain when appropriate using `CORS_ORIGINS`.
 
-## 2. Product behaviour and important limitations
+## Supporting recipe API behaviour and limitations
 
 1. Ingredient text is normalized and matched to core ingredients in the recipe catalogue.
 2. Results are ranked by the number and proportion of core ingredients already in the user's pantry.
@@ -61,9 +72,9 @@ Set `APP_ENV=production`. In production the hub will refuse authenticated reques
 4. Selected allergens and avoided ingredients exclude matching recipe records.
 5. Results show pantry matches, missing ingredients, prep time, servings, recipe steps and the allergens recorded in the catalogue.
 
-**Dietary and allergy safety:** This is a prototype, not a medical or food-safety product. The catalogue may not account for every brand, packaged ingredient, substitution, label change or cross-contact scenario. Never describe a filter as a guarantee of being allergen-free. Users must check all product labels and preparation conditions themselves. Halal and kosher certification, nutrition therapy and medical diets are not supported. The current app does not save user dietary data or ingredient lists to the Company AI Hub.
+**Dietary and allergy safety:** Both recipe experiences are prototypes, not medical or food-safety products. Ingredient lists and filters cannot account for every brand, packaged ingredient, substitution, label change or cross-contact scenario. Never describe a filter as a guarantee of being allergen-free. Users must check all product labels and preparation conditions themselves. Halal and kosher certification, nutrition therapy and medical diets are not supported. The standalone app stores pantry and preference state locally in the user's browser; it does not send that state to the Company AI Hub.
 
-## 3. Company AI Hub
+## Company AI Hub
 
 The hub is accessed through `Authorization: Bearer <founder-token>` and is described by the generated OpenAPI schema.
 
@@ -159,13 +170,13 @@ claude mcp add --transport http pantry-company-hub https://<your-mcp-service>.on
   --header "Authorization: Bearer <YOUR_FOUNDER_TOKEN>"
 ```
 
-## 4. Deployment
+## Deployment
 
 The included `Dockerfile` and `render.yaml` are a starting point for a Render web service. The example uses a small paid instance because the SQLite hub needs persistent storage; Render's free web services have an ephemeral filesystem and do not support persistent disks. Check current pricing before deploying. Create the service from the team's GitHub repository, configure the production environment variables, and confirm `/health`, `/`, `/hub` and `/docs` after deploy. Keep demo keys out of production. Add the instructor's access only after checking the course's required access method.
 
-The team must create the GitHub repository in its own account and push this folder. This package does not create or control a GitHub account or a cloud deployment.
+This project is already in a Git repository. Confirm the remote contains the latest files, add the instructor with the required access, and verify the deployed service. The repository does not control the team's cloud deployment.
 
-## 5. Tests
+## Tests
 
 ```bash
 python -m pytest -q
@@ -173,34 +184,36 @@ python -m pytest -q
 
 The tests cover the core dietary filtering, pantry ranking and hub approval/task workflows.
 
-## 6. Repository map
+## Repository map
 
 ```text
 mcp_server.py              Standalone Streamable HTTP MCP server (/mcp)
+Final App/PantryPal/       Final standalone customer-facing product and its checks
 app/
-  main.py                  FastAPI application and REST routes
-  recipes.py               Ingredient matching and dietary filtering
+  main.py                  FastAPI Company AI Hub and supporting REST routes
+  recipes.py               Supporting API recipe matching and dietary filtering
   hub.py                   Shared hub persistence, provenance and agent logic
   data/recipes.json        Curated recipe catalogue
-  static/                  Product and Company Hub frontends
- data/
+  static/                  Supporting recipe and Company Hub frontends
+data/
   company_context.json     Shared company context seed
- docs/                     Company documents, policies and evidence templates
- tests/                    Automated tests
- presentation/             Final project presentation
+docs/                      Architecture, strategy, governance and evidence records
+tests/                     Automated tests
+Project_Deliverables/      Submitted PDFs, company documents and evidence
+Company_Final_Presentation_Draft.pptx  Current 15-minute presentation draft
 ```
 
-## 7. Course deliverable crosswalk
+## Course deliverable crosswalk
 
 | Course requirement | Included here | Team action still required |
 |---|---|---|
 | Working product | App and backend | Deploy and test from a non-team device |
-| Repository and architecture | Source, Dockerfile, architecture docs | Create GitHub repo, push and add instructor |
+| Repository and architecture | Source, Dockerfile, architecture docs | Confirm latest remote, add instructor and verify access |
 | Shared context | Context JSON + API | Ratify and maintain it |
 | Persistent shared memory | Provenance fields, approval flow, SQLite | Populate with real dated findings and decisions |
 | Two shared agents | Knowledge and Operations agents | Use them on real work and test from different founders |
 | Shared execution | Tasks and event log | Complete real handoffs between founders |
 | Human governance | Separate proposals and approvals | Use actual founder review and record decisions |
-| Company documents | Charter and operating-agreement draft | Fill placeholders and have every founder agree |
+| Company documents | Signed charter and operating-agreement PDFs | Keep approved Hub context consistent with the signed documents |
 | Collaboration evidence | Structured logs and templates | Capture genuine person-to-person, person-to-AI-to-person and cross-functional work |
-| Contribution summaries | One-page template | Each founder completes their own account |
+| Contribution summaries | Founder-specific PDFs in `Project_Deliverables/` | Confirm repository links and peer feedback |

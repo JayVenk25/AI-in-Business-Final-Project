@@ -10,11 +10,11 @@ This segment is selected because it is reachable for a short campus discovery sp
 
 **Problem hypothesis:** A person has some ingredients but is unsure what meal to make. Generic searches return recipes that require additional shopping or do not fit selected dietary preferences.
 
-**Value proposition:** Enter ingredients and restrictions once, then see recipe ideas ranked by pantry match with missing ingredients clearly identified.
+**Value proposition:** Enter available ingredients, choose dietary preferences and available appliances, then explore practical recipe ideas with cooking instructions.
 
 ## Positioning
 
-Pantry Recipe Finder is a pantry-based recipe discovery tool for people who cook at home. Its proposed difference is the combination of ingredient-first ranking, preference filters and transparency about missing ingredients.
+Pantry Pal is a pantry-based recipe discovery tool for people who cook at home. Its proposed difference is the combination of ingredient-first suggestions, dietary filters, appliance choices and step-by-step cooking instructions. The current app has a small curated catalog and template-based suggestions; browser AI is optional.
 
 Competitors/alternatives to compare during interviews:
 - Search engines and recipe blogs.
@@ -33,7 +33,7 @@ Do not claim the product is more accurate or safer than these alternatives witho
 
 ## Unit economics framework
 
-The current MVP is a local recipe matcher and has no paid AI inference dependency. Real hosting, storage, support and customer acquisition costs have not yet been measured. Do not report invented costs as actual company expenses.
+The current MVP runs its recipe logic in the browser and has no paid AI inference dependency. Real hosting, storage, support and customer acquisition costs have not yet been measured. Do not report invented costs as actual company expenses.
 
 Use the following transparent model when the team chooses a price and host:
 
@@ -41,7 +41,7 @@ Use the following transparent model when the team chooses a price and host:
 |---|---|---|
 | Monthly price per paid user | Chosen price | [TBD] |
 | Variable hosting/database cost per paid user | Monthly variable hosting and database cost / paid users | [Measure after deployment] |
-| AI/API usage per paid user | Actual API usage cost / paid users | $0 in current rule-based MVP; future model integration would change this |
+| AI/API usage per paid user | Actual API usage cost / paid users | $0 in current MVP; optional browser AI runs on-device |
 | Payment processing per user | Provider fee calculation | [TBD if paid billing is added] |
 | Contribution per paid user | Price - variable costs - processing | [Calculate after measurement] |
 | Contribution margin | Contribution / price | [Calculate after measurement] |

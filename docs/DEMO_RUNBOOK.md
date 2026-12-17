@@ -2,12 +2,12 @@
 
 ## A. Product demo (about 3 minutes)
 
-1. Open the deployed product link in a private/incognito window to prove it is accessible outside the team's session.
-2. Enter a sample pantry such as `chickpeas, spinach, tomato, onion, garlic, rice, lemon`.
-3. Select `vegan` and `dairy-free`.
-4. Generate results and show match percentage, pantry matches, missing ingredients, cook time and steps.
-5. Add an allergen exclusion and show how the results change.
-6. Explain that the catalogue is curated and allergen tags are not a safety guarantee. The app does not use an LLM for recipe generation in this build.
+1. Open the deployed static product link in a private/incognito window to prove it is accessible outside the team's session.
+2. Enter `eggs, garlic, rice, green onions, oil` and open Golden Egg Fried Rice.
+3. Select `Vegan` and show that the incompatible result disappears.
+4. Choose an appliance, then show how the compatible suggestions change. Show the recipe steps and sorting control.
+5. Save a recipe, open Saved, and explain that saved recipes and pantry state remain in that browser's local storage.
+6. Explain that the catalog is small, generated instructions are templated, browser AI is optional, and ingredient-name filters cannot guarantee allergy safety.
 
 ## B. Company AI Hub demo (about 4 minutes)
 

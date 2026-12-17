@@ -5,15 +5,15 @@ The final presentation is Thursday, December 17, 2026, during 11:20 a.m.–2:10 
 ## Must do before presenting
 
 ### 1. Founder and company approval
-- [ ] Fill company name and founder names.
-- [ ] Confirm the three functional owners and the time commitment expected from each founder.
-- [ ] Fill the ownership percentages so they total 100%.
-- [ ] Review and approve the company charter and operating agreement.
+- [ ] Confirm the signed December 1 charter and operating agreement remain current, including the equal ownership split and founder responsibilities.
+- [ ] Verify the Hub context snapshot has two-founder approval and matches the signed company documents.
+- [ ] Confirm the time commitment expected from each founder; it is not specified in the submitted agreement.
 - [ ] Record the product/customer hypothesis as approved or revise it based on discovery.
 - [ ] Record all strategic decisions in the decision log and hub.
 
 ### 2. Customer evidence
 - [ ] Conduct at least five short customer conversations, or report the actual number completed.
+- [ ] Reconcile the six-interview, 42-click, 19-recipe-generation and 4.4/5 claims in `Project_Deliverables/Weekly Overview.pdf` against primary notes and campaign records. The submitted research PDFs alone do not provide dates, consent or source links for these results.
 - [ ] Capture real behaviour, frequency, current workaround and objections.
 - [ ] Record evidence in `CUSTOMER_DISCOVERY.md` or linked notes.
 - [ ] Run one small marketing/interest test and record the channel, date, actions and outcomes.
@@ -28,7 +28,7 @@ The final presentation is Thursday, December 17, 2026, during 11:20 a.m.–2:10 
 - [ ] Keep the product open in a browser tab and prepare a short screen recording in case Wi-Fi or deployment fails.
 
 ### 4. Company AI Hub
-- [ ] Create and push the repository in the team's GitHub account.
+- [ ] Verify the latest project files are pushed to the team's GitHub repository and add the instructor with the required access.
 - [ ] Deploy the API with persistent storage.
 - [ ] Replace demo tokens with unique founder secrets in environment variables.
 - [ ] Connect two distinct AI tools/clients to the same deployed API using the OpenAPI schema or an adapter.
@@ -42,6 +42,7 @@ The final presentation is Thursday, December 17, 2026, during 11:20 a.m.–2:10 
 - [ ] Capture one real person-to-person evidence-to-decision chain.
 - [ ] Capture one real person-to-AI-to-person handoff across two founders and two AI tools.
 - [ ] Capture one real cross-functional chain from customer insight to memory, product task and marketing/operations output.
+- [ ] Verify every task and memory ID in `Project_Deliverables/Collaboration Evidence Log.pdf` and add direct links or exports for the hub events and screenshots it cites.
 - [ ] Verify every founder both starts and receives a meaningful handoff.
 - [ ] Link each item in `COLLABORATION_EVIDENCE_LOG.md`.
 
