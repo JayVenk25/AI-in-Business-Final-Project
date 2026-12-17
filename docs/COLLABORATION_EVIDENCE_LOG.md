@@ -2,6 +2,10 @@
 
 The course asks for real evidence of three collaboration patterns. Templates and demo data do not count as evidence. Enter real artifact links and actual dates after the work occurs.
 
+## Submitted evidence status
+
+`Project_Deliverables/Collaboration Evidence Log.pdf` names task and memory IDs, but its supporting-evidence section only refers generally to a hub event log, shared task records and screenshots. Those source links or exports are not included in this repository. Verify that each cited ID exists and add a stable link or export below before treating the collaboration claims as independently traceable.
+
 ## A. Person to person: evidence → discussion → founder decision
 
 | Field | Record |

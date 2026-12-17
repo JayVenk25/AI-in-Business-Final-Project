@@ -1,5 +1,9 @@
 # Customer Discovery Plan
 
+## Evidence status
+
+The submitted `Project_Deliverables/Customer Discovery.pdf` labels three profiles as scenarios, not completed interviews. `Project_Deliverables/Interviews and Marketing Results.pdf` contains three interview narratives but does not include dates, interviewer names, consent status or links to source notes. `Project_Deliverables/Weekly Overview.pdf` separately reports six interviews, 42 campaign clicks, 19 recipe generations and a 4.4/5 rating; the underlying anonymized notes and campaign records are not included here. Treat these claims as unverified until the founders reconcile them against primary records. If a source cannot be confirmed, correct the presentation and shared company records rather than repeating the claim as fact.
+
 ## 1. Hypothesis to test
 
 We believe some college students and budget-conscious home cooks repeatedly have ingredients available but struggle to decide what meal to prepare. They want recipe suggestions that use what they already have and fit their dietary preferences without requiring a long list of additional groceries.

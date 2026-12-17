@@ -1,6 +1,6 @@
-# Initial Architecture
+# Project Architecture
 
-## 1. Product architecture
+## 1. Supporting FastAPI service
 
 ```text
 User browser
@@ -28,7 +28,11 @@ FastAPI application
                  SQLite DB
 ```
 
-## 2. Company AI Hub architecture
+## 2. Final customer-facing product
+
+The final Pantry Pal MVP is the standalone static app in `Final App/PantryPal/`. It uses HTML, CSS and JavaScript with a curated in-browser recipe catalog, local template-based suggestions and optional browser language-model support. It does not call the FastAPI recipe API or Company AI Hub. Pantry, preference and saved-recipe state is stored in browser local storage and is not sent to the server.
+
+## 3. Company AI Hub architecture
 
 The hub is a single shared REST API. Every founder's AI client must call the same deployed base URL. The API returns the same context and memory regardless of which founder or AI client makes the request. The base context remains proposed until two distinct founders confirm it; the Knowledge Agent will not retrieve its sections as approved facts before then. Founder tokens identify the actor for writes.
 
@@ -41,7 +45,7 @@ The hub is a single shared REST API. Every founder's AI client must call the sam
 | Human governance | Memory and decision proposals are separate from approval; proposer cannot approve their own entry | Show pending entry, reviewer identity and approval timestamp |
 | One company view | Context, memory, decisions, tasks and events use the same API/database | Trace one real customer insight into a memory proposal, product task and marketing/operations action |
 
-## 3. Authentication and write control
+## 4. Authentication and write control
 
 - All `/api/hub/*` endpoints require a bearer token.
 - Token-to-founder labels are configured in the server's `HUB_TOKENS` environment variable.
@@ -52,13 +56,13 @@ The hub is a single shared REST API. Every founder's AI client must call the sam
 
 This is a course MVP authentication layer, not enterprise identity management. Before handling real user accounts or private customer information, replace it with a managed identity provider, stricter access controls, audit/retention policy and security review.
 
-## 4. Cross-tool access
+## 5. Cross-tool access
 
 The API is described through FastAPI's OpenAPI document at `/openapi.json`. It can be used by different OpenAPI-capable AI clients or by thin adapters. The shared API and database are the source of truth. Do not maintain one copy of memory in ChatGPT and another in Claude.
 
 The code does not auto-configure a connector in any third-party AI account. Founders must configure at least two clients and test calls to the deployed API. Record which tools were used, by whom and on what date.
 
-## 5. Data model
+## 6. Data model
 
 - `context_snapshots`: approved/shared company context baseline with provenance.
 - `memory_entries`: proposed or approved facts/findings with source, creator, approval and supersession fields.
@@ -66,7 +70,7 @@ The code does not auto-configure a connector in any third-party AI account. Foun
 - `tasks`: owner, assignee, functional area, status, due date and source.
 - `events`: append-only record of task, memory, decision, agent and context events.
 
-## 6. Known limitations and next increments
+## 7. Known limitations and next increments
 
 1. SQLite is suitable for a small demo but a managed Postgres database is more appropriate if several people use the deployed hub concurrently.
 2. The Knowledge Agent uses deterministic retrieval, not a language model. It returns approved source material instead of inventing an answer.
